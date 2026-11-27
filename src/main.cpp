@@ -48,26 +48,26 @@ void loop() {
 
     delay(50);
 
-    if(Humidade<100) //leds
-         if (up)
-    hue+= 0.025;
-         else
-    hue-= 0.025;
-    
-        if (hue>=1.0 && up)
-    up = false;
-        else if (hue<=0.0 && !up)
-    up = true;
-    else
-             if (up)
-    hue+= 0.025;
-         else
-    hue-= 0.025;
-    
-        if (hue>=1.0 && up)
-    up = true;
-        else if (hue<=0.0 && !up)
-    up = false;
+     if (Humidade > 100) {
+    // Turn LEDs ON when moisture is below 100
+    for (byte i = 0; i < NUM_LEDS; i++) {
+      leds.setColorHSB(i, hue, 1.0, 0.0); // 0.0 brightness = OFF
+    }
+  } else {
+    // Turn LEDs ON and cycle colors when moisture is 100 or above
+    for (byte i = 0; i < NUM_LEDS; i++) {
+      leds.setColorHSB(i, hue, 1.0, 0.5); // 0.5 brightness = ON
+    }
+    delay(50);
+
+    if (up) {
+      hue += 0.025;
+      if (hue >= 1.0) up = false;
+    } else {
+      hue -= 0.025;
+      if (hue <= 0.0) up = true;
+    }
+  }
 
     if(Humidade<20) //speaker
             /*sound bass 1~7*/ //speaker
