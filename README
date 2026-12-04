@@ -25,16 +25,7 @@ Grove chainable RGB LED v2.0	[1]	luz	 Output
 Grove speaker v1.1	[1]	som  Output
 fios	[3]	[ligações e alimentação]	
 cabo USB [1]  [ligações e alimentação]
-Ligação ao computador (se existir)
-[Apagar esta secção se o projeto não usar o computador.]
 
-Sentido	O que circula pela porta série	Exemplo
-Computador → Arduino (input)	[ex.: tecla premida, volume do microfone, dados da webcam]	[o que provoca no objeto]
-Arduino → Computador (output)	[ex.: valor do sensor enviado com Serial.println()]	[o que aparece no ecrã / projetor / som]
-Sketch p5.js: [link para o repositório]
-GitHub Pages: [link para a página]
-Esquema do circuito
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
 
 Esquema do circuito
 
@@ -46,16 +37,24 @@ d) MCU + Algoritmo
 Como funciona
 [Explicar a lógica: o que acontece no setup() (uma vez) e a cada volta do loop(). Pode ser texto, fluxograma ou pseudocódigo.]
 
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
+Antes de void setup () definem-se as variáveis e adiciona-se a biblioteca. Definem-se também as notas tocadas pelo speaker. Depois de void setup () define-se o hue do LED e uma variável true - false.
+Dentro de void loop () inicia-se o loop lendo o valor captado pelo sensor de humidade. É também definido o intervalo de ccores apresentado pelo LED. Com if/else define-se que o LED acende e muda de cor quando a humidade lida pelo sensor é <100. se for >100, o LED pisca intermitentemente. Por fim, também com if/else, define-se que quando a humidade lida pelo sensor é <20, o speaker toca uma sucessão de notas. Se for >20, fica desligado.
+
+SE [Humidade (valor lido pelo sensor) < 100]
+ENTÃO [liga o LED]
+SENÃO [desliga o LED]
+
+SE [Humidade (valor lido pelo sensor) < 20]
+ENTÃO [o speaker toca uma escala de notas musicais]
+SENÃO [desliga o speaker]
+
 Calibração
 [Valores lidos no Serial Monitor e limiares escolhidos.]
 
 Situação	Valor lido
-[ex.: luz ambiente]	[ ]
-[ex.: sensor tapado]	[ ]
-Limiar escolhido	[ ]
+[Humidade (sensor no solo/tocar no sensor)]	[350]
+[Humidade (sensor sem intervenção)]	[0]
+Limiar escolhido	[20, 100]
 Código
 O código está em src/main.cpp (projeto PlatformIO) e está comentado.
 
@@ -74,10 +73,10 @@ Vídeo: [link para YouTube / Vimeo, ou ficheiro em media/]
 Processo
 [Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
 
-Iteração 1: [ ]
-Iteração 2: [ ]
+Iteração 1: [O código para o LED apresentava descrepâncias e o VSCode não reconhecia os comandos. A biblioteca que utilizamos estava desatualizada. Mudamos ligeiramente a linguagem de acordo com a sugestão apresentada pelo Gemini.]
+Iteração 2: [O LED não acendia quando o valor lido pelo sensor de humidade atingia o valorr definido de 100. Em vez de uma cópia direta do código presente na wiki do Seeedstudio, seguimos a sugestão do gemini e mudamos para for (byte i = 0; i < NUM_LEDS; i++).]
 Uso de IA
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+Utilizamos inteligência artificial Gemini para esclarecer uma dúvida relativamente à razão para a biblioteca do componente Grove Chainable RGB LED v2.0 estar a causar incompatibilidades com o código retirado da wiki do seedstudio. A biblioteca que estamos a utilizar não é a mais atualizada, por isso não era compatível. Seguimos a sigestão da IA para alterar o código. Também a utilizamos para esclarecer outra dúvida sobre que parte do código acendia o LED e para formular o código para fazer com que desligasse.
 
 Como reproduzir este projeto
 Clonar o repositório e abri-lo no VSCode com a extensão PlatformIO (PIO Home → Projects → Add Existing).
