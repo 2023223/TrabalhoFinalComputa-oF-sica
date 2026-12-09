@@ -35,21 +35,19 @@ Pino do Arduino	Ligado a
 5V / GND	[alimentação]
 d) MCU + Algoritmo
 Como funciona
-[Explicar a lógica: o que acontece no setup() (uma vez) e a cada volta do loop(). Pode ser texto, fluxograma ou pseudocódigo.]
 
 Antes de void setup () definem-se as variáveis e adiciona-se a biblioteca. Definem-se também as notas tocadas pelo speaker. Depois de void setup () define-se o hue do LED e uma variável true - false.
 Dentro de void loop () inicia-se o loop lendo o valor captado pelo sensor de humidade. É também definido o intervalo de ccores apresentado pelo LED. Com if/else define-se que o LED acende e muda de cor quando a humidade lida pelo sensor é <100. se for >100, o LED pisca intermitentemente. Por fim, também com if/else, define-se que quando a humidade lida pelo sensor é <20, o speaker toca uma sucessão de notas. Se for >20, fica desligado.
 
 SE [Humidade (valor lido pelo sensor) < 100]
 ENTÃO [liga o LED]
-SENÃO [desliga o LED]
+SENÃO [LED pisca]
 
 SE [Humidade (valor lido pelo sensor) < 20]
 ENTÃO [o speaker toca uma escala de notas musicais]
 SENÃO [desliga o speaker]
 
 Calibração
-[Valores lidos no Serial Monitor e limiares escolhidos.]
 
 Situação	Valor lido
 [Humidade (sensor no solo/tocar no sensor)]	[350]
