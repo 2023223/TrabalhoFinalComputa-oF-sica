@@ -29,6 +29,8 @@ cabo USB [1]  [ligações e alimentação]
 
 Esquema do circuito
 
+media/ImgEsquemaArduino.jpg
+
 Pino do Arduino	Ligado a
 [A0]	[sinal do LDR]
 [13]	[LED]
