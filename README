@@ -1,12 +1,12 @@
 Um objeto que irrita profundamente o seu utilizador quando as suas plantas precisam de água, para pessoas para quem lembretes subtis não são suficientes.
 
-Fotografia principal do protótipo
+media/desenhoComoProdutoSeria.png
 
 Dupla: Rafael Marques nº2024295 · Rui Bailão nº 2023223
 Turma:TJ 
 Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27
 
-media/desenhoComoProdutoSeria.png
+
 
 media/ComputacaoFisicaChart.jpg
 
@@ -14,7 +14,6 @@ a) Conceito / Motivação
 A mãe do Rui, elemento do grupo, esquece-se constantemente de regar as plantas. Com o objetivo de lhe pregar uma partida, queremos programar um dispositivo irritante que a consiga relembrar, de forma pouco subtil, que as suas plantas de estimação têm sede.
 
 b) Referências
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
 
 Model2Reality Builds / "I Made a Plant That Swears at Me When It's Thirsty" — Ideia de um lembrete agressivo/irritante 
 arduinounoprojectex / "Arduino soil moisture sensor for your plants" — LED que acende primeiro como um aviso
@@ -65,17 +64,20 @@ O código está em src/main.cpp (projeto PlatformIO) e está comentado.
 e) Referências técnicas
 [Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
-Título do tutorial / projeto — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-Título do tutorial / projeto — [o que foi aproveitado]
+[Wiki] Grove - Chainable RGB LED — Foi aproveitada a biblioteca e o código que faz com que o LED acenda e mude de cor
+[Wiki] Grove - Speaker — Todo o código foi aproveitado
+[Wiki] Grove - Moisture Sensor — Todo o código foi aproveitado
 Registo do protótipo
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
+
+media/ImgsPrototipo_1.jpg
+media/ImgsPrototipo_2.jpg
+media/ImgsPrototipo.jpg
 
 Protótipo em uso
 
 Vídeo: https://drive.google.com/file/d/1g42aObR5mAVss9ObA3VPSiPCWRuBX0Wl/view?usp=sharing
 
 Processo
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
 
 Iteração 1: [O código para o LED apresentava descrepâncias e o VSCode não reconhecia os comandos. A biblioteca que utilizamos estava desatualizada. Mudamos ligeiramente a linguagem de acordo com a sugestão apresentada pelo Gemini.]
 Iteração 2: [O LED não acendia quando o valor lido pelo sensor de humidade atingia o valorr definido de 100. Em vez de uma cópia direta do código presente na wiki do Seeedstudio, seguimos a sugestão do gemini e mudamos para for (byte i = 0; i < NUM_LEDS; i++).]
